@@ -15,6 +15,17 @@ const pool = new Pool({
   port: 5432,
 });
 
+app.get('/', (req, res) => {
+  res.json({
+    message: "🚀 E-commerce CI/CD Demo API is running!",
+    status: "Active",
+    documentation: {
+      healthCheck: "/health",
+      productsList: "/api/products"
+    }
+  });
+});
+
 app.use('/health', healthRouter(pool));
 app.use('/api/products', productsRouter(pool));
 

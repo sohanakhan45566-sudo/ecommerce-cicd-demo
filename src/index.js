@@ -15,6 +15,9 @@ const pool = new Pool({
   port: 5432,
 });
 
+const app = require('./app')(pool);
+app.listen(...)
+
 app.get('/', (req, res) => {
   res.json({
     message: "🚀 E-commerce CI/CD Demo API is running!",

@@ -1,5 +1,5 @@
 const request = require('supertest');
-const makeApp = require('../src/app');
+const makeApp = require('../app');
 
 test('/health returns 200 when database works', async () => {
   const pool = { query: async () => ({ rows: [] }) };
